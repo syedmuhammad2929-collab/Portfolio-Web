@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syed Muhammad | Software Engineer & Tech Leader</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-primary: #040813;
+      --bg-surface: #0a1124;
+      --bg-card: rgba(13, 22, 45, 0.85);
+      --bg-card-hover: rgba(20, 34, 68, 0.95);
+      --border-subtle: rgba(56, 189, 248, 0.12);
+      --border-glow: rgba(56, 189, 248, 0.4);
+      
+      --accent-cyan: #38bdf8;
+      --accent-blue: #0a66c2;
+      --accent-indigo: #6366f1;
+      --accent-gold: #f59e0b;
+      --accent-emerald: #10b981;
+      
+      --text-heading: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      
+      --radius: 12px;
+      --shadow-elevation: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-body);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(10, 102, 194, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* HEADER & NAVIGATION */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: rgba(4, 8, 19, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text-heading);
+    }
+
+    .nav-brand i {
+      color: var(--accent-cyan);
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-link:hover {
+      color: var(--accent-cyan);
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-heading);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .btn-linkedin {
+      background: var(--accent-blue);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(10, 102, 194, 0.35);
+    }
+
+    .btn-linkedin:hover {
+      background: #095196;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(10, 102, 194, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(56, 189, 248, 0.05);
+      border-color: var(--border-subtle);
+      color: var(--text-heading);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 140px 0 80px;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 30px;
+      color: var(--accent-cyan);
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent-cyan), #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    /* HERO PROFILE FRAME */
+    .hero-profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-elevation);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-indigo));
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-photo-container {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #0d172e;
+    }
+
+    .profile-photo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: var(--accent-cyan);
+    }
+
+    .profile-info h3 {
+      font-size: 1.4rem;
+      color: var(--text-heading);
+      font-weight: 700;
+    }
+
+    .profile-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--accent-emerald);
+      margin-top: 6px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-pill {
+      background: rgba(4, 8, 19, 0.6);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-pill small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-pill strong {
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* SECTION SCAFFOLDING */
+    section {
+      padding: 90px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-eyebrow {
+      text-align: center;
+      font-family: 'Fira Code', monospace;
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: 2.3rem;
+      color: var(--text-heading);
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-subheading {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 3.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* LINKEDIN POSTS & SHOWCASE CARDS */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      box-shadow: var(--shadow-elevation);
+    }
+
+    .post-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+    }
+
+    .post-card.featured-border {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .post-media-frame {
+      height: 220px;
+      background: #070d1e;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .post-media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .post-card:hover .post-media-frame img {
+      transform: scale(1.04);
+    }
+
+    .post-media-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .post-media-fallback i {
+      font-size: 2.8rem;
+      color: var(--accent-cyan);
+    }
+
+    .post-media-fallback span {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .post-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(4, 8, 19, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-family: 'Fira Code', monospace;
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .post-content {
+      padding: 1.8rem;
+    }
+
+    .post-meta-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.8rem;
+    }
+
+    .post-meta-header i {
+      color: var(--accent-blue);
+      font-size: 1.2rem;
+    }
+
+    .post-category {
+      font-size: 0.8rem;
+      font-family: 'Fira Code', monospace;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .post-title {
+      font-size: 1.3rem;
+      color: var(--text-heading);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .post-excerpt {
+      color: var(--text-body);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-family: 'Fira Code', monospace;
+      color: var(--accent-cyan);
+    }
+
+    .post-footer {
+      padding: 1.2rem 1.8rem;
+      background: rgba(4, 8, 19, 0.5);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .post-redirect-btn {
+      color: var(--accent-cyan);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .post-redirect-btn:hover {
+      color: #fff;
+      gap: 12px;
+    }
+
+    /* ABOUT & COMPETENCIES */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+    }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      color: var(--accent-cyan);
+      margin-bottom: 1rem;
+    }
+
+    .skill-card h4 {
+      font-size: 1.15rem;
+      color: var(--text-heading);
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* CONTACT SECTION */
+    .contact-container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-elevation);
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      font-family: 'Fira Code', monospace;
+      color: var(--text-muted);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: #040813;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      color: var(--text-heading);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-subtle);
+      background: #03060d;
+      text-align: center;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-socials a {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+    }
+
+    .footer-socials a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .footer-copy {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .profile-header {
+        justify-content: center;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-menu {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--bg-primary);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        transition: var(--transition);
+        border-right: 1px solid var(--border-subtle);
+      }
+      .nav-menu.active { left: 0; }
+      .hero-title { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-brand">
+        <i class="fa-solid fa-cube"></i> Syed Muhammad
+      </a>
+      <button class="hamburger" id="navToggle" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#showcase" class="nav-link">Verified Achievements</a></li>
+        <li><a href="#competencies" class="nav-link">Technical Stack</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-badge">
+            <i class="fa-brands fa-linkedin"></i> Official Portfolio & Credentials
+          </span>
+          <h1 class="hero-title">
+            Hi, I'm <span>Syed Muhammad</span>
+          </h1>
+          <p class="hero-description">
+            Software Engineer & Front-End Developer. Section Leader for Stanford Code in Place, competitive programmer (CALICO / UC Berkeley), and AI Hackathon builder.
+          </p>
+          <div class="hero-actions">
+            <a href="https://www.linkedin.com/in/syed-muhammad-416862250" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
+              <i class="fa-brands fa-linkedin"></i> Visit LinkedIn Profile
+            </a>
+            <a href="#showcase" class="btn btn-outline">
+              <i class="fa-solid fa-award"></i> View Verified Posts
+            </a>
+          </div>
+        </div>
+
+        <!-- PROFILE SPOTLIGHT CARD -->
+        <div>
+          <div class="hero-profile-card">
+            <div class="profile-header">
+              <div class="profile-photo-container">
+                <!-- Replace src with your image file path or keep image asset -->
+                <img src="profile-photo.jpg" alt="Syed Muhammad" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="profile-photo-placeholder" style="display: none;">
+                  <i class="fa-solid fa-user-tie"></i>
+                </div>
+              </div>
+              <div class="profile-info">
+                <h3>Syed Muhammad</h3>
+                <p>Computer Science & Engineering</p>
+                <div class="profile-badge">
+                  <i class="fa-solid fa-circle-check"></i> Available for Opportunities
+                </div>
+              </div>
+            </div>
+
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+              Sharing verified coursework, competitive programming milestones, and production software builds with the developer ecosystem.
+            </p>
+
+            <div class="profile-stats-grid">
+              <div class="stat-pill">
+                <small>Leadership</small>
+                <strong>Stanford CIP</strong>
+              </div>
+              <div class="stat-pill">
+                <small>Competitive</small>
+                <strong>UC Berkeley CALICO</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFIED LINKEDIN POSTS SHOWCASE -->
+  <section id="showcase">
+    <div class="container">
+      <div class="section-eyebrow">LinkedIn Highlights</div>
+      <h2 class="section-heading">Featured Posts & Major Achievements</h2>
+      <p class="section-subheading">
+        Direct links to my verified credentials, academic leadership milestones, and competition certificates posted on LinkedIn.
+      </p>
+
+      <div class="showcase-grid">
+
+        <!-- POST 1: STANFORD CODE IN PLACE -->
+        <div class="post-card featured-border">
+          <div class="post-media-frame">
+            <span class="post-badge"><i class="fa-solid fa-star"></i> Featured Honor</span>
+            <img src="stanford-certificate.jpg" alt="Stanford Code in Place" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="post-media-fallback" style="display: none;">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Stanford University &bull; Code in Place</span>
+            </div>
+          </div>
+          <div class="post-content">
+            <div class="post-meta-header">
+              <i class="fa-brands fa-linkedin"></i>
+              <span class="post-category">Leadership & Teaching</span>
+            </div>
+            <h3 class="post-title">Stanford Code in Place — Section Leader & Teaching Honor</h3>
+            <p class="post-excerpt">
+              Selected to serve as a Section Leader for Stanford University's Code in Place program, mentoring international students through rigorous Python programming and foundational CS principles.
+            </p>
+            <div class="post-tags">
+              <span class="tag">#StanfordUniversity</span>
+              <span class="tag">#CodeInPlace</span>
+              <span class="tag">#Leadership</span>
+            </div>
+          </div>
+          <div class="post-footer">
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-family: 'Fira Code';">Verified Post</span>
+            <a href="https://www.linkedin.com/posts/syed-muhammad-416862250_stanford-codeinplace-stanforduniversity-share-7475188664709337089-tIP7/" target="_blank" rel="noopener noreferrer" class="post-redirect-btn">
+              Open on LinkedIn <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- POST 2: CALICO UC BERKELEY -->
+        <div class="post-card">
+          <div class="post-media-frame">
+            <span class="post-badge"><i class="fa-solid fa-code"></i> Competitive</span>
+            <img src="calico-certificate.jpg" alt="CALICO UC Berkeley Contest" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="post-media-fallback" style="display: none;">
+              <i class="fa-solid fa-trophy"></i>
+              <span>CALICO &bull; UC Berkeley Contest</span>
+            </div>
+          </div>
+          <div class="post-content">
+            <div class="post-meta-header">
+              <i class="fa-brands fa-linkedin"></i>
+              <span class="post-category">Competitive Programming</span>
+            </div>
+            <h3 class="post-title">CALICO Programming Competition — UC Berkeley</h3>
+            <p class="post-excerpt">
+              Participated in the Berkeley Programming Contest (CALICO), solving algorithmic problems under strict time complexity bounds, mathematical reasoning, and data structure constraints.
+            </p>
+            <div class="post-tags">
+              <span class="tag">#CALICO</span>
+              <span class="tag">#UCBerkeley</span>
+              <span class="tag">#Algorithms</span>
+            </div>
+          </div>
+          <div class="post-footer">
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-family: 'Fira Code';">Verified Post</span>
+            <a href="https://www.linkedin.com/posts/syed-muhammad-416862250_calico-ucberkeley-competitiveprogramming-ugcPost-7456218182194765824-XoaR/" target="_blank" rel="noopener noreferrer" class="post-redirect-btn">
+              Open on LinkedIn <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- POST 3: AI FACTORY CERTIFICATE -->
+        <div class="post-card">
+          <div class="post-media-frame">
+            <span class="post-badge"><i class="fa-solid fa-microchip"></i> Hackathon / AI</span>
+            <img src="ai-factory-certificate.jpg" alt="AI Factory Hackathon Certificate" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="post-media-fallback" style="display: none;">
+              <i class="fa-solid fa-brain"></i>
+              <span>Lablab.ai &bull; AI Factory</span>
+            </div>
+          </div>
+          <div class="post-content">
+            <div class="post-meta-header">
+              <i class="fa-brands fa-linkedin"></i>
+              <span class="post-category">Applied AI & Systems</span>
+            </div>
+            <h3 class="post-title">AI Factory Hackathon Certification & Project Delivery</h3>
+            <p class="post-excerpt">
+              Built and deployed intelligent software applications during the AI Factory event, leveraging cutting-edge LLMs, cloud APIs, and rapid full-stack architecture prototyping.
+            </p>
+            <div class="post-tags">
+              <span class="tag">#AIFactory</span>
+              <span class="tag">#ArtificialIntelligence</span>
+              <span class="tag">#LablabAI</span>
+            </div>
+          </div>
+          <div class="post-footer">
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-family: 'Fira Code';">Verified Post</span>
+            <a href="https://www.linkedin.com/posts/syed-muhammad-416862250_ai-factory-certificate-ugcPost-7493730891140210688-Bo0X/" target="_blank" rel="noopener noreferrer" class="post-redirect-btn">
+              Open on LinkedIn <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE TECHNICAL COMPETENCIES -->
+  <section id="competencies">
+    <div class="container">
+      <div class="section-eyebrow">Skills & Capabilities</div>
+      <h2 class="section-heading">Technical Proficiencies</h2>
+      <p class="section-subheading">Core foundations built through coursework, hackathons, and mentorship roles.</p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+          <h4>Core Programming</h4>
+          <p>Proficient in Python, C++, Java, and modern JavaScript (ES6+), emphasizing algorithmic efficiency and clean syntax.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-cubes"></i></div>
+          <h4>Front-End Engineering</h4>
+          <p>Building high-performance interfaces with HTML5, CSS3, React, responsive design principles, and UI/UX paradigms.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-brain"></i></div>
+          <h4>Data & AI Integration</h4>
+          <p>Experience integrating LLM workflows, RESTful endpoints, NumPy/Pandas analysis routines, and cloud APIs.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fa-solid fa-people-roof"></i></div>
+          <h4>Technical Mentorship</h4>
+          <p>Leading code reviews, debugging sessions, and structured computer science curricula for international learners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECT CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-eyebrow">Let's Connect</div>
+      <h2 class="section-heading">Get in Touch</h2>
+      <p class="section-subheading">Interested in collaborating on software projects or reviewing qualifications?</p>
+
+      <div class="contact-container">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" class="form-input" required placeholder="Jane Doe">
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" class="form-input" required placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" class="form-input" required placeholder="Write your inquiry or collaboration message..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-linkedin" style="width: 100%; justify-content: center;">
+            <i class="fa-solid fa-paper-plane"></i> Send Direct Email
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/syed-muhammad-416862250" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/syedmuhammad2929-collab" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:syedmuhammad2929@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p class="footer-copy">
+        &copy; 2026 Syed Muhammad &bull; Software Engineer Portfolio
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    navToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('active'));
+    });
+
+    // Contact Form Redirection to Email Client
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const msg = document.getElementById('message').value;
+      window.location.href = `mailto:syedmuhammad2929@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent("Sender: " + name + " (" + email + ")\n\n" + msg)}`;
+    });
+  </script>
+</body>
+</html>
